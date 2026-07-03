@@ -1,0 +1,48 @@
+/*
+Theme Name: Reiki Academy Theme
+Theme URI: https://reikiacademy.com/
+Author: Akash
+Author URI: https://google.com
+Description: A premium, highly immersive custom WordPress theme for Reiki Academy. Designed for spiritual teachers, wellness centers, and traditional healing academies. Features elegant serif typography, clean layouts, and built-in Elementor Pro compatibility.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tags: custom-menu, translation-ready, full-width-template, theme-options, editorial, minimal-luxury, warm-ivory, premium
+Text Domain: reiki-academy
+
+All styling is loaded from css/style.css. This file is required for theme declaration metadata.
+*/
+
+/* WordPress core alignment classes */
+.aligncenter {
+  display: block;
+  margin: 1.5rem auto;
+}
+.alignleft {
+  float: left;
+  margin: 0 1.5rem 1.5rem 0;
+}
+.alignright {
+  float: right;
+  margin: 0 0 1.5rem 1.5rem;
+}
+.wp-caption {
+  max-width: 100%;
+  padding: 5px;
+  text-align: center;
+  background-color: #f3f3f3;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+.wp-caption-text {
+  font-size: 0.85em;
+  color: #666;
+  margin: 5px 0 0;
+}
+.screen-reader-text {
+  clip: rect(1px, 1px, 1px, 1px);
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "color": {
+      "palette": [
+        {
+          "name": "Warm Ivory",
+          "slug": "warm-ivory",
+          "color": "#FDFBF7"
+        },
+        {
+          "name": "Soft White",
+          "slug": "soft-white",
+          "color": "#FAF9F6"
+        },
+        {
+          "name": "Antique White",
+          "slug": "antique-white",
+          "color": "#FAF6EE"
+        },
+        {
+          "name": "Sand Beige",
+          "slug": "sand-beige",
+          "color": "#F1E8D9"
+        },
+        {
+          "name": "Muted Lavender",
+          "slug": "muted-lavender",
+          "color": "#9A8C9E"
+        },
+        {
+          "name": "Soft Sage Green",
+          "slug": "soft-sage-green",
+          "color": "#8E9B8F"
+        },
+        {
+          "name": "Temple Gold",
+          "slug": "temple-gold",
+          "color": "#C5A880"
+        },
+        {
+          "name": "Deep Maroon",
+          "slug": "deep-maroon",
+          "color": "#5C1D24"
+        },
+        {
+          "name": "Soft Copper",
+          "slug": "soft-copper",
+          "color": "#A65E44"
+        },
+        {
+          "name": "Dusty Rose",
+          "slug": "dusty-rose",
+          "color": "#C88E8D"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "'Cormorant Garamond', Georgia, serif",
+          "name": "Cormorant Garamond (Headings)",
+          "slug": "headings"
+        },
+        {
+          "fontFamily": "'Inter', system-ui, -apple-system, sans-serif",
+          "name": "Inter (Body)",
+          "slug": "body"
+        }
+      ],
+      "customFontSize": true
+    },
+    "layout": {
+      "contentSize": "800px",
+      "wideSize": "1280px"
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--warm-ivory)",
+      "text": "#2C2A29"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--body)",
+      "lineHeight": "1.8"
+    },
+    "elements": {
+      "heading": {
+        "color": "var(--wp--preset--color--deep-maroon)",
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--headings)",
+          "fontWeight": "500"
+        }
+      },
+      "link": {
+        "color": "var(--wp--preset--color--deep-maroon)",
+        "typography": {
+          "textDecoration": "none"
+        }
+      }
+    }
+  }
+}
