@@ -65,7 +65,15 @@ get_header();
                                 </h3>
 
                                 <div class="entry-excerpt" style="font-weight: 300; font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem;">
-                                    <?php the_excerpt(); ?>
+                                    <?php
+                                    $excerpt = get_the_excerpt();
+                                    if ( empty( $excerpt ) ) {
+                                        $excerpt = get_the_content();
+                                    }
+                                    $excerpt = wp_strip_all_tags( $excerpt );
+                                    $trimmed_excerpt = wp_trim_words( $excerpt, 30, '' );
+                                    echo esc_html( $trimmed_excerpt );
+                                    ?>...<a href="<?php the_permalink(); ?>" style="color: var(--color-maroon); font-weight: 500; text-decoration: underline;"><?php esc_html_e( 'read more', 'reiki-academy' ); ?></a>
                                 </div>
                             </div>
 

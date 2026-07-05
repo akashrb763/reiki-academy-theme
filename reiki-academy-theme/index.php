@@ -52,29 +52,21 @@ get_header();
             ?>
           </header>
 
-          <div class="entry-content" style="font-weight: 300;">
+          <div class="entry-content" style="font-weight: 300; line-height: 1.8; font-size: 1.1rem; color: var(--color-charcoal);">
             <?php
-            the_content(
-              sprintf(
-                wp_kses(
-                  /* translators: %s: Name of current post. Only visible to screen readers */
-                  __( 'Continue reading<span class="screen-reader-text"> "%s"</span>', 'reiki-academy' ),
-                  array(
-                    'span' => array(
-                      'class' => array(),
-                    ),
-                  )
-                ),
-                wp_strip_all_tags( get_the_title() )
-              )
-            );
-            
-            wp_link_pages(
-              array(
-                'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'reiki-academy' ),
-                'after'  => '</div>',
-              )
-            );
+            if ( is_singular() ) :
+              the_content();
+            else :
+              $excerpt = get_the_excerpt();
+              if ( empty( $excerpt ) ) {
+                  $excerpt = get_the_content();
+              }
+              $excerpt = wp_strip_all_tags( $excerpt );
+              $trimmed_excerpt = wp_trim_words( $excerpt, 35, '' );
+              echo esc_html( $trimmed_excerpt );
+              ?>...<a href="<?php the_permalink(); ?>" style="color: var(--color-maroon); font-weight: 500; text-decoration: underline;"><?php esc_html_e( 'read more', 'reiki-academy' ); ?></a>
+            <?php
+            endif;
             ?>
           </div>
         </article>
