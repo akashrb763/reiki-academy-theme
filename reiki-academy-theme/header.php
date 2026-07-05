@@ -11,7 +11,7 @@
 
   <!-- Sticky Header Navigation -->
   <header class="site-header" id="site-header">
-    <div class="container header-container">
+    <div class="header-container">
       <div class="logo">
         <?php if ( has_custom_logo() ) : ?>
           <?php the_custom_logo(); ?>
@@ -42,7 +42,7 @@
           echo '<ul>';
           echo '<li><a href="' . esc_url( home_url( '/' ) ) . '">Home</a></li>';
           echo '<li><a href="' . esc_url( home_url( '/about' ) ) . '">About</a></li>';
-          echo '<li><a href="' . esc_url( home_url( '/healing-sessions' ) ) . '">Healing Sessions</a></li>';
+          echo '<li><a href="' . esc_url( home_url( '/private-sessions' ) ) . '">Private Sessions</a></li>';
           echo '<li><a href="' . esc_url( home_url( '/learn-reiki' ) ) . '">Learn Reiki</a></li>';
           echo '<li><a href="' . esc_url( home_url( '/learn-vedic-healing' ) ) . '">Learn Vedic Healing</a></li>';
           echo '<li><a href="' . esc_url( home_url( '/meditation-sacred-sound' ) ) . '">Meditation & Sacred Sound</a></li>';

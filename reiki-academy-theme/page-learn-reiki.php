@@ -33,14 +33,14 @@ if ( reiki_academy_is_elementor_active() ) {
             <div class="container reveal">
                 <div class="editorial-grid">
                     <div class="editorial-content" style="font-weight: 300; line-height: 1.8; font-size: 1.1rem;">
-                        <h2 style="font-family: var(--font-headings); font-weight: 400; font-size: 2.2rem; color: var(--color-maroon); margin-bottom: 1.5rem;"><?php esc_html_e( 'Learn to heal with your hands.', 'reiki-academy' ); ?></h2>
-                        <p><?php esc_html_e( 'Reiki is a gentle system of hands-on energy healing that supports balance on the physical, emotional, mental, and spiritual levels. It is also a lifelong spiritual practice that develops awareness, intuition, and compassion.', 'reiki-academy' ); ?></p>
-                        <p style="margin-top: 1rem;"><?php esc_html_e( 'People come to Reiki for many reasons. Some seek healing. Some wish to help family and friends. Others feel called to deepen their understanding of energy and spiritual practice.', 'reiki-academy' ); ?></p>
+                        <h2 style="font-family: var(--font-headings); font-weight: 400; font-size: 2.2rem; color: var(--color-maroon); margin-bottom: 1.5rem;"><?php esc_html_e( 'Learn to heal with your hands through Reiki', 'reiki-academy' ); ?></h2>
+                        <p><?php esc_html_e( 'Reiki is a gentle system of hands-on energy healing that supports balance on the physical, mental, emotional and spiritual levels. Working with Reiki helps you develop greater awareness, expand your intuition, and increase your compassion.', 'reiki-academy' ); ?></p>
+                        <p style="margin-top: 1rem;"><?php esc_html_e( 'People come to Reiki for many reasons. Some seek healing for themselves.  Some wish to help family and friends. Others feel called to deepen their understanding of energy and spiritual practice.', 'reiki-academy' ); ?></p>
                         <p style="margin-top: 1rem;"><?php esc_html_e( 'One of the greatest gifts of Reiki is its simplicity. Anyone can learn. No special gifts or previous experience are required.', 'reiki-academy' ); ?></p>
                     </div>
                     <div class="editorial-content" style="font-weight: 300; line-height: 1.8; font-size: 1.1rem;">
-                        <p><?php esc_html_e( 'I have practiced Reiki since 1990 and founded the American Reiki Academy in Los Angeles in 1992. Over the years, I have taught thousands of students from all walks of life. My classes are intentionally kept small to allow for personal instruction, hands-on practice, and individual attention.', 'reiki-academy' ); ?></p>
-                        <p style="margin-top: 1rem;"><?php esc_html_e( 'Whether your goal is personal healing or professional practice, training is offered within a traditional lineage with an emphasis on direct experience, confidence, and integrity.', 'reiki-academy' ); ?></p>
+                        <p><?php esc_html_e( 'I have practiced Reiki since 1990 and founded the American Reiki Academy in Los Angeles where I began practicing in 1992.  Over the years, I have taught thousands of students from all walks of life. My classes are intentionally kept small to allow for personal instruction, hands-on practice, and individual attention.', 'reiki-academy' ); ?></p>
+                        <p style="margin-top: 1rem;"><?php esc_html_e( 'Whether your goal is self healing or becoming a Reiki practitioner, I am pleased to offer thorough training within the traditional Usui lineage.', 'reiki-academy' ); ?></p>
                         
                         <div class="quote-block" style="margin-top: 2rem; font-size: 1.25rem;">
                             <p><?php esc_html_e( '"Your Reiki class was the most transformational experience I have had on my spiritual path..."', 'reiki-academy' ); ?></p>
@@ -65,6 +65,7 @@ if ( reiki_academy_is_elementor_active() ) {
                         <p style="font-weight: 400; margin-bottom: 1.5rem;"><?php esc_html_e( 'Learn to heal yourself and others through Reiki energy and hands-on practice.', 'reiki-academy' ); ?></p>
                         <h4 style="font-family: var(--font-body); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; color: var(--color-gold-temple);"><?php esc_html_e( 'Training includes:', 'reiki-academy' ); ?></h4>
                         <ul class="pricing-features">
+                            <li><?php esc_html_e( 'Thorough instruction about Reiki and energy healing', 'reiki-academy' ); ?></li>
                             <li><?php esc_html_e( 'The history of Reiki', 'reiki-academy' ); ?></li>
                             <li><?php esc_html_e( 'The Reiki principles', 'reiki-academy' ); ?></li>
                             <li><?php esc_html_e( 'Traditional hand positions', 'reiki-academy' ); ?></li>

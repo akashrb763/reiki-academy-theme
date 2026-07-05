@@ -11,7 +11,7 @@
         <div class="footer-col">
           <h3><?php esc_html_e( 'Offerings', 'reiki-academy' ); ?></h3>
           <ul>
-            <li><a href="<?php echo esc_url( home_url( '/healing-sessions' ) ); ?>"><?php esc_html_e( 'Healing Sessions', 'reiki-academy' ); ?></a></li>
+            <li><a href="<?php echo esc_url( home_url( '/private-sessions' ) ); ?>"><?php esc_html_e( 'Private Sessions', 'reiki-academy' ); ?></a></li>
             <li><a href="<?php echo esc_url( home_url( '/learn-reiki' ) ); ?>"><?php esc_html_e( 'Learn Reiki', 'reiki-academy' ); ?></a></li>
             <li><a href="<?php echo esc_url( home_url( '/learn-vedic-healing' ) ); ?>"><?php esc_html_e( 'Learn Vedic Healing', 'reiki-academy' ); ?></a></li>
             <li><a href="<?php echo esc_url( home_url( '/meditation-sacred-sound' ) ); ?>"><?php esc_html_e( 'Meditation & Sacred Sound', 'reiki-academy' ); ?></a></li>

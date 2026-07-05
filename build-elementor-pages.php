@@ -180,10 +180,6 @@ function create_widget($type, $settings = array()) {
             $default_settings = array(
                 'background_color' => 'transparent',
                 'text_color' => '#5C1D24',
-                'border_border' => 'solid',
-                'border_width' => array('top' => '1', 'right' => '1', 'bottom' => '1', 'left' => '1', 'isLinked' => true),
-                'border_color' => '#5C1D24',
-                'border_radius' => array('top' => '30', 'right' => '30', 'bottom' => '30', 'left' => '30', 'unit' => 'px', 'isLinked' => true),
                 'typography_typography' => 'custom',
                 'typography_font_family' => 'Inter',
                 'typography_font_size' => array('size' => 14, 'unit' => 'px'),
@@ -271,7 +267,7 @@ update_option('show_on_front', 'page');
 update_option('page_on_front', $home_id);
 
 $about_id = get_or_create_page(array('about', 'about-alexandra'), 'About Alexandra', 'page-about.php');
-$healing_sessions_id = get_or_create_page(array('healing-sessions', 'services'), 'Healing Sessions', 'page-healing-sessions.php');
+$healing_sessions_id = get_or_create_page(array('private-sessions', 'healing-sessions', 'services'), 'Private Sessions', 'page-private-sessions.php');
 $learn_reiki_id = get_or_create_page(array('learn-reiki', 'training', 'reiki-training'), 'Learn Reiki', 'page-learn-reiki.php');
 $learn_vedic_healing_id = get_or_create_page(array('learn-vedic-healing', 'study-vedic-healing', 'vedic-healing'), 'Learn Vedic Healing', 'page-learn-vedic-healing.php');
 $meditation_sacred_sound_id = get_or_create_page('meditation-sacred-sound', 'Meditation & Sacred Sound', 'page-meditation-sacred-sound.php');
@@ -295,7 +291,7 @@ $pages_data[$home_id] = array(
                     'html' => '<canvas id="particles-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></canvas>'
                 )),
                 create_widget('heading', array(
-                    'title' => 'Reiki Master &bull; Spiritual Healer &bull; Vedic Healing Master',
+                    'title' => 'Reiki Master • Vedic Healing Master • Clairaudient Channel',
                     'header_size' => 'span',
                     '_css_classes' => 'section-subtitle',
                     'align' => 'center'
@@ -312,14 +308,14 @@ $pages_data[$home_id] = array(
                     'style' => 'color: var(--color-gold-temple); margin-bottom: 1.5rem;'
                 )),
                 create_widget('text-editor', array(
-                    'editor' => '<p style="text-align: center; font-size: 1.25rem; font-weight: 300; position: relative; z-index: 2; max-width: 800px; margin: 0 auto 2.5rem auto;">Over 35 years of Reiki experience &bull; Thousands of students trained &bull; Thousands of healing sessions<br><br>Whether you seek healing, wish to learn Reiki or Vedic Healing, or hope to deepen your spiritual practice, welcome.</p>'
+                    'editor' => '<p style="text-align: center; font-size: 1.25rem; font-weight: 300; position: relative; z-index: 2; max-width: 800px; margin: 0 auto 2.5rem auto;">Practicing Reiki Since 1990 • Thousands of Students Trained • Thousands of Healing Sessions<br><br>Whether you seek a private session, wish to learn Reiki or Vedic Healing, or hope to deepen your spiritual practice, I invite you to explore the offerings below.</p>'
                 )),
                 create_section(
                     array(),
                     array(
                         create_column(33.33, array(
                             create_widget('button', array(
-                                'text' => 'Request a Healing Session',
+                                'text' => 'Request a Private Session',
                                 'align' => 'center',
                                 'link' => array('url' => '/contact'),
                                 '_css_classes' => 'btn-primary'
@@ -393,9 +389,9 @@ $pages_data[$home_id] = array(
                     array(
                         create_column(33.33, array(
                             create_widget('heading', array('title' => '✦', 'header_size' => 'h2', 'align' => 'center')),
-                            create_widget('heading', array('title' => 'Receive Healing Sessions', 'header_size' => 'h3', 'align' => 'center')),
-                            create_widget('text-editor', array('editor' => '<p style="text-align: center;">Private healing sessions rebalance the body, being, and energy field through Reiki, intuitive guidance, angelic channeling, mantra, and other energy healing modalities.</p>')),
-                            create_widget('button', array('text' => 'Learn More', 'link' => array('url' => '/healing-sessions'), 'align' => 'center', '_css_classes' => 'btn-secondary'))
+                            create_widget('heading', array('title' => 'Private Sessions', 'header_size' => 'h3', 'align' => 'center')),
+                            create_widget('text-editor', array('editor' => '<p style="text-align: center;">Choose from in-person healing sessions, Soul Pattern Clearing by Zoom, or clairaudient guidance. Each offers a distinct approach to healing, self-discovery, and spiritual insight.</p>')),
+                            create_widget('button', array('text' => 'Learn More', 'link' => array('url' => '/private-sessions'), 'align' => 'center', '_css_classes' => 'btn-secondary'))
                         ), array('_css_classes' => 'service-card')),
                         create_column(33.33, array(
                             create_widget('heading', array('title' => 'ॐ', 'header_size' => 'h2', 'align' => 'center')),
@@ -789,7 +785,7 @@ $pages_data[$learn_reiki_id] = array(
 );
 
 
-// 4. HEALING SESSIONS
+// 4. PRIVATE SESSIONS
 $pages_data[$healing_sessions_id] = array(
     // Section 4.1: Page Header
     create_section(
@@ -797,64 +793,71 @@ $pages_data[$healing_sessions_id] = array(
         array(
             create_column(100, array(
                 create_widget('heading', array(
-                    'title' => 'Sacred Offerings',
+                    'title' => 'Individual Paths to Alignment',
                     'header_size' => 'span',
                     '_css_classes' => 'section-subtitle',
                     'align' => 'center'
                 )),
                 create_widget('heading', array(
-                    'title' => 'Healing Sessions',
+                    'title' => 'Private Sessions',
                     'header_size' => 'h1',
                     'align' => 'center'
                 ))
             ))
         )
     ),
-    // Section 4.2: Overview
+    // Section 4.2: Intro
     create_section(
         array('_css_classes' => 'section'),
         array(
-            create_column(50, array(
-                create_widget('heading', array(
-                    'title' => 'Healing Sessions',
-                    'header_size' => 'h2'
-                )),
+            create_column(100, array(
                 create_widget('text-editor', array(
-                    'editor' => '<p>Healing sessions offer a peaceful, restorative experience, weaving together Reiki, Vedic Healing techniques, mantra, meditation, intuitive guidance, clairaudient guidance, and other healing methods cultivated through more than three decades of study and practice.</p>
-                        <p style="margin-top: 1rem;">The intention is simply to create a space in which your own healing intelligence can emerge naturally.</p>
-                        <p style="margin-top: 1rem;">As a clairaudient channel, I receive messages or insights during a session that offer clarity and guidance. When appropriate, I share these gently as part of the healing process.</p>
-                        <p style="margin-top: 1rem;">Sessions may also include Soul Pattern Clearing, a powerful process for identifying and releasing deeply held patterns that may be blocking certain areas of your life.</p>'
-                ))
-            )),
-            create_column(50, array(
-                create_widget('image', array(
-                    'image' => array(
-                        'url' => get_template_directory_uri() . '/images/group_reiki_live.jpg'
-                    )
+                    'editor' => '<div style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.2rem; line-height: 1.8; font-weight: 300;">
+                        <p>Every person comes with a unique story, intention, and set of circumstances. For this reason, private sessions are offered in three distinct ways, depending on your needs and the nature of the work we will be doing together.</p>
+                    </div>'
                 ))
             ))
         )
     ),
-    // Section 4.3: Practical details
+    // Section 4.3: Offerings Details
     create_section(
         array('_css_classes' => 'section section-cream'),
         array(
+            create_column(33.33, array(
+                create_widget('heading', array('title' => '✦', 'header_size' => 'h2', 'align' => 'center')),
+                create_widget('heading', array('title' => 'In-Person Healing Sessions', 'header_size' => 'h3', 'align' => 'center')),
+                create_widget('text-editor', array('editor' => '<p>These sessions offer a peaceful, restorative experience, weaving together Reiki, Vedic Healing techniques, mantra, meditation, intuitive guidance, and other healing methods cultivated through more than three decades of study and practice.</p>
+                    <p style="margin-top: 1rem;">Hands-on healing is offered while you rest comfortably on a massage table, having removed your shoes only. Clairaudient guidance may also arise naturally during the session and is shared when appropriate.</p>
+                    <p style="margin-top: 1rem; font-weight: 400; color: var(--color-maroon);">Sessions are approximately one hour.</p>')),
+                create_widget('button', array('text' => 'Request an In-Person Healing Session', 'link' => array('url' => '/contact'), 'align' => 'center', '_css_classes' => 'btn-primary'))
+            ), array('_css_classes' => 'service-card')),
+            create_column(33.33, array(
+                create_widget('heading', array('title' => 'ॐ', 'header_size' => 'h2', 'align' => 'center')),
+                create_widget('heading', array('title' => 'Soul Pattern Clearing (Zoom)', 'header_size' => 'h3', 'align' => 'center')),
+                create_widget('text-editor', array('editor' => '<p>Soul Pattern Clearing is a guided process for identifying and releasing unconscious patterns that may be influencing relationships, health, finances, purpose, or other areas of life.</p>
+                    <p style="margin-top: 1rem;">Working together by Zoom, we begin with a specific challenge or recurring problem in your life. Through a structured process of guided inquiry, we trace the pattern back to its point of origin, bringing the underlying beliefs, memories, and emotional energy into conscious awareness.</p>
+                    <p style="margin-top: 1rem;">As the root pattern is recognized and released, new possibilities begin to emerge. Freed from old patterns, people often find themselves attracting healthier relationships, greater abundance, renewed purpose, and opportunities that once seemed beyond reach.</p>')),
+                create_widget('button', array('text' => 'Inquire About Soul Pattern Clearing', 'link' => array('url' => '/contact'), 'align' => 'center', '_css_classes' => 'btn-primary'))
+            ), array('_css_classes' => 'service-card')),
+            create_column(33.33, array(
+                create_widget('heading', array('title' => '✦', 'header_size' => 'h2', 'align' => 'center')),
+                create_widget('heading', array('title' => 'Clairaudient / Angelic Guidance', 'header_size' => 'h3', 'align' => 'center')),
+                create_widget('text-editor', array('editor' => '<p>Throughout her years of spiritual practice, Alexandra has received guidance through clairaudience—the inner hearing of spiritual guidance. During these sessions, she shares the impressions, messages, and insights that arise to help illuminate life\'s challenges, relationships, important decisions, and the deeper purpose unfolding within your life.</p>
+                    <p style="margin-top: 1rem;">Sessions are offered by telephone or Zoom.</p>')),
+                create_widget('button', array('text' => 'Request a Clairaudient Guidance Session', 'link' => array('url' => '/contact'), 'align' => 'center', '_css_classes' => 'btn-secondary'))
+            ), array('_css_classes' => 'service-card'))
+        )
+    ),
+    // Section 4.4: Quote
+    create_section(
+        array('_css_classes' => 'section section-beige'),
+        array(
             create_column(100, array(
                 create_widget('heading', array(
-                    'title' => 'Session Details',
-                    'header_size' => 'h2',
-                    'align' => 'center'
-                )),
-                create_widget('text-editor', array(
-                    'editor' => '<p style="max-width: 800px; margin: 0 auto 1.5rem auto; font-size: 1.15rem; line-height: 1.8; font-weight: 300;">In-person sessions include hands-on healing while you rest comfortably on a massage table, having removed shoes only. Soul Pattern Clearing, spiritual mentoring, and clairaudient guidance sessions are offered in person, by phone, or online.</p>
-                        <p style="max-width: 800px; margin: 0 auto; font-size: 1.15rem; line-height: 1.8; font-weight: 300;">Sessions are approximately one hour.</p>
-                        <p style="max-width: 800px; margin: 0 auto; font-size: 1.15rem; line-height: 1.8; font-weight: 300; text-align: center; color: var(--color-maroon); font-style: italic; margin-top: 2rem;">"My role is not to heal anyone, but to facilitate each person’s own healing process with experience, compassion, and deep respect for the wisdom and healing intelligence that already reside within us all."</p>'
-                )),
-                create_widget('button', array(
-                    'text' => 'Request a Healing Session',
-                    'link' => array('url' => '/contact'),
+                    'title' => '“My role is not to heal anyone, but to support each person\'s own capacity for healing, growth, and inner understanding with experience, compassion, and deep respect.”',
+                    'header_size' => 'h3',
                     'align' => 'center',
-                    '_css_classes' => 'btn-primary'
+                    '_css_classes' => 'quote-text'
                 ))
             ))
         )
@@ -1237,48 +1240,15 @@ $pages_data[$contact_id] = array(
     create_section(
         array('_css_classes' => 'section'),
         array(
-            create_column(50, array(
-                create_widget('heading', array(
-                    'title' => 'Reach Out',
-                    'header_size' => 'span',
-                    '_css_classes' => 'section-subtitle'
-                )),
-                create_widget('heading', array(
-                    'title' => 'We Welcome Your Inquiry',
-                    'header_size' => 'h2'
-                )),
+            create_column(100, array(
                 create_widget('text-editor', array(
-                    'editor' => '<p>Thank you for your inquiry.<br>Whether you\'re interested in a healing session, Reiki training, Vedic Healing, Meditation, Mantra & Sacred Sound Gatherings, or an upcoming pilgrimage, please complete the form below.<br>I personally respond to all inquiries and will be in touch within 1–2 business days.</p>'
+                    'editor' => '<div style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto; font-size: 1.1rem; line-height: 1.8; font-weight: 300;">
+                        <p>Greetings, friend. Thank you for your inquiry.</p>
+                        <p style="margin-top: 1rem;">Whether you\'re interested in a healing session, Reiki training, Vedic Healing, Meditation, Mantra & Sacred Sound Gatherings, or an upcoming pilgrimage, please complete the form below.</p>
+                        <p style="margin-top: 1rem;">I personally respond to all inquiries and will be in touch within 1–2 business days.</p>
+                        <p style="margin-top: 1.5rem; font-weight: 400; font-family: var(--font-headings); font-size: 1.3rem; color: var(--color-maroon);">With light, Alexandra</p>
+                    </div>'
                 )),
-                create_widget('icon-box', array(
-                    'title_text' => 'Primary Sanctuary',
-                    'description_text' => 'Tapovan, Rishikesh, Uttarakhand 249192, India',
-                    'selected_icon' => array(
-                        'value' => 'fas fa-map-marker-alt',
-                        'library' => 'fa-solid'
-                    ),
-                    'icon_position' => 'left'
-                )),
-                create_widget('icon-box', array(
-                    'title_text' => 'Email Communication',
-                    'description_text' => 'info@reikiacademy.com  alexandra@reikiacademy.com',
-                    'selected_icon' => array(
-                        'value' => 'fas fa-envelope',
-                        'library' => 'fa-solid'
-                    ),
-                    'icon_position' => 'left'
-                )),
-                create_widget('icon-box', array(
-                    'title_text' => 'Social & Community Channels',
-                    'description_text' => 'Telegram: @reikiacademy_sangha  Youtube: Reiki Academy Channel',
-                    'selected_icon' => array(
-                        'value' => 'fas fa-om',
-                        'library' => 'fa-solid'
-                    ),
-                    'icon_position' => 'left'
-                ))
-            )),
-            create_column(50, array(
                 create_widget('form', array(
                     'form_name' => 'Contact Form',
                     'form_fields' => array(
@@ -1379,7 +1349,7 @@ if (!$menu_exists) {
 $menu_structure = array(
     array('title' => 'Home', 'object_id' => $home_id, 'object' => 'page', 'type' => 'post_type'),
     array('title' => 'About', 'object_id' => $about_id, 'object' => 'page', 'type' => 'post_type'),
-    array('title' => 'Healing Sessions', 'object_id' => $healing_sessions_id, 'object' => 'page', 'type' => 'post_type'),
+    array('title' => 'Private Sessions', 'object_id' => $healing_sessions_id, 'object' => 'page', 'type' => 'post_type'),
     array('title' => 'Learn Reiki', 'object_id' => $learn_reiki_id, 'object' => 'page', 'type' => 'post_type'),
     array('title' => 'Learn Vedic Healing', 'object_id' => $learn_vedic_healing_id, 'object' => 'page', 'type' => 'post_type'),
     array('title' => 'Meditation & Sacred Sound', 'object_id' => $meditation_sacred_sound_id, 'object' => 'page', 'type' => 'post_type'),

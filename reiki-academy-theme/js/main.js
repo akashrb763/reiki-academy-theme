@@ -268,12 +268,11 @@ function initAudioPlayer() {
 
 /* Contact Form Handle */
 function initContactForm() {
-  const forms = document.querySelectorAll('form.contact-form, form.newsletter-form');
+  const forms = document.querySelectorAll('form.contact-form, #themeContactForm');
   forms.forEach(form => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       
-      // Select submit button
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalText = submitBtn ? submitBtn.innerHTML : 'Submit';
       
@@ -282,63 +281,123 @@ function initContactForm() {
         submitBtn.disabled = true;
       }
       
-      setTimeout(() => {
-        // Success animation
+      // Prepare form data
+      const formData = new FormData();
+      formData.append('action', 'reiki_academy_send_contact');
+      formData.append('name', form.querySelector('#con-name') ? form.querySelector('#con-name').value : '');
+      formData.append('email', form.querySelector('#con-email') ? form.querySelector('#con-email').value : '');
+      formData.append('phone', form.querySelector('#con-phone') ? form.querySelector('#con-phone').value : '');
+      formData.append('interest', form.querySelector('#con-interest') ? form.querySelector('#con-interest').value : '');
+      formData.append('message', form.querySelector('#con-message') ? form.querySelector('#con-message').value : '');
+
+      // Send via fetch to WordPress admin-ajax.php
+      fetch('/wp-admin/admin-ajax.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          if (submitBtn) {
+            submitBtn.innerHTML = '✦ Received';
+            submitBtn.style.backgroundColor = 'var(--color-forest)';
+            submitBtn.style.borderColor = 'var(--color-forest)';
+          }
+          
+          showNotification(data.data.message || '✦ Message received with peace. We will connect soon.', 'success');
+          form.reset();
+          
+          setTimeout(() => {
+            if (submitBtn) {
+              submitBtn.innerHTML = originalText;
+              submitBtn.disabled = false;
+              submitBtn.style.backgroundColor = '';
+              submitBtn.style.borderColor = '';
+            }
+          }, 3000);
+        } else {
+          showNotification(data.data.message || 'Error sending message. Please try again.', 'error');
+          if (submitBtn) {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+          }
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showNotification('Network error. Please try again later.', 'error');
         if (submitBtn) {
-          submitBtn.innerHTML = '✦ Received';
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }
+      });
+    });
+  });
+
+  // Handle newsletter form mock success animation
+  const newsForms = document.querySelectorAll('form.newsletter-form');
+  newsForms.forEach(form => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn ? submitBtn.innerHTML : 'Subscribe';
+      
+      if (submitBtn) {
+        submitBtn.innerHTML = 'Sending...';
+        submitBtn.disabled = true;
+      }
+      
+      setTimeout(() => {
+        if (submitBtn) {
+          submitBtn.innerHTML = '✦ Subscribed';
           submitBtn.style.backgroundColor = 'var(--color-forest)';
           submitBtn.style.borderColor = 'var(--color-forest)';
         }
-        
-        // Show success pop up
-        const popup = document.createElement('div');
-        popup.style.position = 'fixed';
-        popup.style.bottom = '30px';
-        popup.style.right = '30px';
-        popup.style.backgroundColor = 'var(--color-forest)';
-        popup.style.color = 'var(--color-cream)';
-        popup.style.padding = '1rem 2rem';
-        popup.style.borderRadius = '30px';
-        popup.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
-        popup.style.zIndex = '9999';
-        popup.style.fontFamily = 'var(--font-body)';
-        popup.style.fontSize = '0.9rem';
-        popup.style.opacity = '0';
-        popup.style.transform = 'translateY(10px)';
-        popup.style.transition = 'all 0.5s ease';
-        
-        if (form.classList.contains('newsletter-form')) {
-          popup.innerHTML = '✦ Thank you for joining our community!';
-        } else {
-          popup.innerHTML = '✦ Message received with peace. We will connect soon.';
-        }
-        
-        document.body.appendChild(popup);
-        
-        // Trigger reflow
-        popup.offsetHeight;
-        popup.style.opacity = '1';
-        popup.style.transform = 'translateY(0)';
-        
-        // Clear inputs
+        showNotification('✦ Thank you for joining our community!', 'success');
         form.reset();
         
-        // Remove popup and reset button
         setTimeout(() => {
-          popup.style.opacity = '0';
-          popup.style.transform = 'translateY(10px)';
-          setTimeout(() => popup.remove(), 500);
-          
           if (submitBtn) {
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
             submitBtn.style.backgroundColor = '';
             submitBtn.style.borderColor = '';
           }
-        }, 4000);
-      }, 1500);
+        }, 3000);
+      }, 1000);
     });
   });
+
+  function showNotification(message, type) {
+    const popup = document.createElement('div');
+    popup.style.position = 'fixed';
+    popup.style.bottom = '30px';
+    popup.style.right = '30px';
+    popup.style.backgroundColor = type === 'success' ? 'var(--color-forest)' : '#b03a2e';
+    popup.style.color = 'var(--color-cream)';
+    popup.style.padding = '1rem 2rem';
+    popup.style.borderRadius = '30px';
+    popup.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+    popup.style.zIndex = '9999';
+    popup.style.fontFamily = 'var(--font-body)';
+    popup.style.fontSize = '0.9rem';
+    popup.style.opacity = '0';
+    popup.style.transform = 'translateY(10px)';
+    popup.style.transition = 'all 0.5s ease';
+    popup.innerHTML = message;
+    
+    document.body.appendChild(popup);
+    
+    popup.offsetHeight;
+    popup.style.opacity = '1';
+    popup.style.transform = 'translateY(0)';
+    
+    setTimeout(() => {
+      popup.style.opacity = '0';
+      popup.style.transform = 'translateY(10px)';
+      setTimeout(() => popup.remove(), 500);
+    }, 4000);
+  }
 }
 
 /* Highlight Active Page in Nav */

@@ -5,7 +5,7 @@ const themeDir = path.join(__dirname, 'reiki-academy-theme');
 const filesToProcess = [
   { php: 'page-about.php', html: 'about_content.html' },
   { php: 'page-learn-reiki.php', html: 'learn-reiki_content.html' },
-  { php: 'page-healing-sessions.php', html: 'healing-sessions_content.html' },
+  { php: 'page-private-sessions.php', html: 'healing-sessions_content.html' },
   { php: 'page-podcast.php', html: 'podcast_content.html' },
   { php: 'page-learn-vedic-healing.php', html: 'study-vedic-healing_content.html' },
   { php: 'page-meditation-sacred-sound.php', html: 'meditation-sacred-sound_content.html' },
