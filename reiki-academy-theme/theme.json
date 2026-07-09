@@ -8,52 +8,52 @@
         {
           "name": "Warm Ivory",
           "slug": "warm-ivory",
-          "color": "#FDFBF7"
+          "color": "#FAF7F2"
         },
         {
           "name": "Soft White",
           "slug": "soft-white",
-          "color": "#FAF9F6"
+          "color": "#FFFCFA"
         },
         {
-          "name": "Antique White",
-          "slug": "antique-white",
-          "color": "#FAF6EE"
+          "name": "Pearl White",
+          "slug": "pearl-white",
+          "color": "#F9F8F5"
         },
         {
-          "name": "Sand Beige",
-          "slug": "sand-beige",
-          "color": "#F1E8D9"
+          "name": "Very Light Cream",
+          "slug": "very-light-cream",
+          "color": "#F8F4EF"
         },
         {
-          "name": "Muted Lavender",
-          "slug": "muted-lavender",
-          "color": "#9A8C9E"
+          "name": "Soft Blush",
+          "slug": "soft-blush",
+          "color": "#E8D7D5"
         },
         {
-          "name": "Soft Sage Green",
-          "slug": "soft-sage-green",
-          "color": "#8E9B8F"
+          "name": "Soft Champagne",
+          "slug": "soft-champagne",
+          "color": "#F3E5D4"
         },
         {
-          "name": "Temple Gold",
-          "slug": "temple-gold",
-          "color": "#C5A880"
+          "name": "Antique Gold",
+          "slug": "antique-gold",
+          "color": "#C8A35C"
         },
         {
-          "name": "Deep Maroon",
-          "slug": "deep-maroon",
-          "color": "#5C1D24"
-        },
-        {
-          "name": "Soft Copper",
-          "slug": "soft-copper",
-          "color": "#A65E44"
+          "name": "Rich Cocoa",
+          "slug": "rich-cocoa",
+          "color": "#4A403B"
         },
         {
           "name": "Dusty Rose",
           "slug": "dusty-rose",
-          "color": "#C88E8D"
+          "color": "#D8B9C2"
+        },
+        {
+          "name": "Warm Brown",
+          "slug": "warm-brown",
+          "color": "#6A5A52"
         }
       ]
     },
@@ -80,7 +80,7 @@
   "styles": {
     "color": {
       "background": "var(--wp--preset--color--warm-ivory)",
-      "text": "#2C2A29"
+      "text": "#4A403B"
     },
     "typography": {
       "fontFamily": "var(--wp--preset--font-family--body)",
@@ -88,14 +88,14 @@
     },
     "elements": {
       "heading": {
-        "color": "var(--wp--preset--color--deep-maroon)",
+        "color": "var(--wp--preset--color--rich-cocoa)",
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--headings)",
           "fontWeight": "500"
         }
       },
       "link": {
-        "color": "var(--wp--preset--color--deep-maroon)",
+        "color": "var(--wp--preset--color--rich-cocoa)",
         "typography": {
           "textDecoration": "none"
         }

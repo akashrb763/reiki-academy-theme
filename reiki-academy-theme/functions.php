@@ -93,32 +93,32 @@ function reiki_academy_add_elementor_support() {
     array(
       'name'  => __( 'Warm Ivory', 'reiki-academy' ),
       'slug'  => 'warm-ivory',
-      'color' => '#FDFBF7',
+      'color' => '#FAF7F2',
     ),
     array(
       'name'  => __( 'Soft Cream', 'reiki-academy' ),
       'slug'  => 'soft-cream',
-      'color' => '#FAF6EE',
+      'color' => '#F8F4EF',
     ),
     array(
       'name'  => __( 'Sand Beige', 'reiki-academy' ),
       'slug'  => 'sand-beige',
-      'color' => '#F1E8D9',
+      'color' => '#F9F8F5',
     ),
     array(
       'name'  => __( 'Temple Gold', 'reiki-academy' ),
       'slug'  => 'temple-gold',
-      'color' => '#C5A880',
+      'color' => '#C8A35C',
     ),
     array(
       'name'  => __( 'Deep Maroon', 'reiki-academy' ),
       'slug'  => 'deep-maroon',
-      'color' => '#5C1D24',
+      'color' => '#4A403B',
     ),
     array(
       'name'  => __( 'Sacred Copper', 'reiki-academy' ),
       'slug'  => 'sacred-copper',
-      'color' => '#A65E44',
+      'color' => '#D8B9C2',
     ),
   ) );
 }
