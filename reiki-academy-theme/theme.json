@@ -13,7 +13,7 @@
         {
           "name": "Soft White",
           "slug": "soft-white",
-          "color": "#FFFCFA"
+          "color": "#FFFDFC"
         },
         {
           "name": "Pearl White",
@@ -21,19 +21,9 @@
           "color": "#F9F8F5"
         },
         {
-          "name": "Very Light Cream",
-          "slug": "very-light-cream",
+          "name": "Light Cream",
+          "slug": "light-cream",
           "color": "#F8F4EF"
-        },
-        {
-          "name": "Soft Blush",
-          "slug": "soft-blush",
-          "color": "#E8D7D5"
-        },
-        {
-          "name": "Soft Champagne",
-          "slug": "soft-champagne",
-          "color": "#F3E5D4"
         },
         {
           "name": "Antique Gold",
@@ -41,19 +31,39 @@
           "color": "#C8A35C"
         },
         {
+          "name": "Soft Champagne",
+          "slug": "soft-champagne",
+          "color": "#F3E5D4"
+        },
+        {
+          "name": "Soft Blush Pink",
+          "slug": "soft-blush-pink",
+          "color": "#E8D7D5"
+        },
+        {
+          "name": "Light Lotus Pink",
+          "slug": "light-lotus-pink",
+          "color": "#EFD9DE"
+        },
+        {
+          "name": "Pale Peach",
+          "slug": "pale-peach",
+          "color": "#F6E8DF"
+        },
+        {
           "name": "Rich Cocoa",
           "slug": "rich-cocoa",
           "color": "#4A403B"
         },
         {
-          "name": "Dusty Rose",
-          "slug": "dusty-rose",
-          "color": "#D8B9C2"
-        },
-        {
           "name": "Warm Brown",
           "slug": "warm-brown",
           "color": "#6A5A52"
+        },
+        {
+          "name": "Light Gold",
+          "slug": "light-gold",
+          "color": "#D6BB7A"
         }
       ]
     },
@@ -80,7 +90,7 @@
   "styles": {
     "color": {
       "background": "var(--wp--preset--color--warm-ivory)",
-      "text": "#4A403B"
+      "text": "var(--wp--preset--color--rich-cocoa)"
     },
     "typography": {
       "fontFamily": "var(--wp--preset--font-family--body)",

@@ -96,29 +96,59 @@ function reiki_academy_add_elementor_support() {
       'color' => '#FAF7F2',
     ),
     array(
-      'name'  => __( 'Soft Cream', 'reiki-academy' ),
-      'slug'  => 'soft-cream',
-      'color' => '#F8F4EF',
+      'name'  => __( 'Soft White', 'reiki-academy' ),
+      'slug'  => 'soft-white',
+      'color' => '#FFFDFC',
     ),
     array(
-      'name'  => __( 'Sand Beige', 'reiki-academy' ),
-      'slug'  => 'sand-beige',
+      'name'  => __( 'Pearl White', 'reiki-academy' ),
+      'slug'  => 'pearl-white',
       'color' => '#F9F8F5',
     ),
     array(
-      'name'  => __( 'Temple Gold', 'reiki-academy' ),
-      'slug'  => 'temple-gold',
+      'name'  => __( 'Light Cream', 'reiki-academy' ),
+      'slug'  => 'light-cream',
+      'color' => '#F8F4EF',
+    ),
+    array(
+      'name'  => __( 'Antique Gold', 'reiki-academy' ),
+      'slug'  => 'antique-gold',
       'color' => '#C8A35C',
     ),
     array(
-      'name'  => __( 'Deep Maroon', 'reiki-academy' ),
-      'slug'  => 'deep-maroon',
+      'name'  => __( 'Soft Champagne', 'reiki-academy' ),
+      'slug'  => 'soft-champagne',
+      'color' => '#F3E5D4',
+    ),
+    array(
+      'name'  => __( 'Soft Blush Pink', 'reiki-academy' ),
+      'slug'  => 'soft-blush-pink',
+      'color' => '#E8D7D5',
+    ),
+    array(
+      'name'  => __( 'Light Lotus Pink', 'reiki-academy' ),
+      'slug'  => 'light-lotus-pink',
+      'color' => '#EFD9DE',
+    ),
+    array(
+      'name'  => __( 'Pale Peach', 'reiki-academy' ),
+      'slug'  => 'pale-peach',
+      'color' => '#F6E8DF',
+    ),
+    array(
+      'name'  => __( 'Rich Cocoa', 'reiki-academy' ),
+      'slug'  => 'rich-cocoa',
       'color' => '#4A403B',
     ),
     array(
-      'name'  => __( 'Sacred Copper', 'reiki-academy' ),
-      'slug'  => 'sacred-copper',
-      'color' => '#D8B9C2',
+      'name'  => __( 'Warm Brown', 'reiki-academy' ),
+      'slug'  => 'warm-brown',
+      'color' => '#6A5A52',
+    ),
+    array(
+      'name'  => __( 'Light Gold', 'reiki-academy' ),
+      'slug'  => 'light-gold',
+      'color' => '#D6BB7A',
     ),
   ) );
 }

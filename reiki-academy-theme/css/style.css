@@ -1,44 +1,79 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Colors */
-  --color-ivory: #FAF7F2; /* Warm Ivory */
-  --color-soft-white: #FFFCFA; /* Soft White */
-  --color-cream: #F8F4EF; /* Very Light Cream */
-  --color-beige: #F9F8F5; /* Pearl White */
-  --color-muted-lavender: #E8D7D5; /* Soft Blush */
-  --color-sage-green: #F3E5D4; /* Soft Champagne */
-  --color-gold-light: #C8A35C; /* Antique Gold */
-  --color-gold-temple: #C8A35C; /* Antique Gold */
-  --color-maroon: #4A403B; /* Rich Cocoa */
-  --color-copper: #D8B9C2; /* Dusty Rose */
-  --color-dusty-rose: #D8B9C2; /* Dusty Rose */
-  --color-forest: #6A5A52; /* Warm Brown */
-  --color-charcoal: #4A403B; /* Rich Cocoa */
-  --color-white: #FFFCFA; /* Soft White */
-  --color-overlay-dark: rgba(74, 64, 59, 0.4);
-  
-  /* Indian Spiritual Decorative Line-Art SVGs */
-  --decor-lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23C8A35C' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 15 C42 35 32 40 32 55 C32 66 40 74 50 74 C60 74 68 66 68 55 C68 40 58 35 50 15 Z'/%3E%3Cpath d='M50 32 C38 45 22 51 22 62 C22 71 30 79 42 79 C48 79 50 74 50 74'/%3E%3Cpath d='M50 32 C62 45 78 51 78 62 C78 71 70 79 58 79 C52 79 50 74 50 74'/%3E%3Cpath d='M50 48 C38 58 14 63 14 70 C14 77 24 81 36 81 C48 81 50 74 50 74'/%3E%3Cpath d='M50 48 C62 58 86 63 86 70 C86 77 76 81 64 81 C52 81 50 74 50 74'/%3E%3C/svg%3E");
-  --decor-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23C8A35C' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5 H30 M5 5 V30 M5 5 L20 20 M5 15 L15 5 M5 25 L25 5 M15 15 A 10 10 0 0 1 5 25 M15 15 A 10 10 0 0 0 25 5'/%3E%3Ccircle cx='5' cy='5' r='1.5' fill='%23C8A35C'/%3E%3C/svg%3E");
-  --decor-divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' fill='none' stroke='%23C8A35C' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 20 H80 M120 20 H190 M100 10 L107 20 L100 30 L93 20 Z M100 14 L104 20 L100 26 L96 20 Z'/%3E%3Ccircle cx='100' cy='20' r='2' fill='%23C8A35C'/%3E%3Ccircle cx='60' cy='20' r='1.2' fill='%23C8A35C'/%3E%3Ccircle cx='140' cy='20' r='1.2' fill='%23C8A35C'/%3E%3C/svg%3E");
+  /* Background Colors */
+  --bg-primary: #FAF7F2; /* Warm Ivory */
+  --bg-alternate: #FFFDFC; /* Soft White */
+  --bg-cards: #FFFFFF;
+  --bg-light-accent: #F8F4EF; /* Light Cream */
+
+  /* Accent Colors */
+  --accent-gold: #C8A35C;
+  --accent-champagne: #F3E5D4;
+  --accent-lotus-pink: #EFD9DE;
+  --accent-blush: #E8D7D5;
+  --accent-warm-gold: #B8924A;
+
+  /* Typography Colors */
+  --color-h1: #4A403B; /* Rich Cocoa */
+  --color-h2: #5A4A42; /* Warm Espresso */
+  --color-h3: #6A5A52; /* Soft Mocha */
+  --color-h4: #786A63; /* Dusty Cocoa */
+  --color-body: #6B625C; /* Warm Grey Brown */
+  --color-secondary-body: #8B827B; /* Warm Grey / Secondary Description */
+  --color-label: #C8A35C; /* Antique Gold */
+  --color-nav-menu: #4A403B; /* Rich Cocoa */
+  --color-nav-hover: #C8A35C; /* Antique Gold */
+  --color-link: #C8A35C; /* Antique Gold */
+  --color-link-hover: #B8924A; /* Warm Gold */
+  --color-btn-text: #FAF7F2; /* Warm Ivory */
+  --color-btn-secondary-text: #4A403B; /* Rich Cocoa */
+  --color-quote: #554841; /* Deep Cocoa */
+  --color-footer-text: #8C827B; /* Warm Grey */
+  --color-footer-link: #4A403B; /* Rich Cocoa */
+  --color-footer-hover: #C8A35C; /* Antique Gold */
+
+  /* Backward Compatibility Mapping */
+  --color-ivory: var(--bg-primary);
+  --color-soft-white: var(--bg-alternate);
+  --color-cream: var(--bg-light-accent);
+  --color-beige: var(--bg-primary);
+  --color-muted-lavender: var(--accent-blush);
+  --color-sage-green: var(--accent-lotus-pink);
+  --color-gold-light: var(--accent-gold);
+  --color-gold-temple: var(--accent-gold);
+  --color-maroon: var(--color-h2);
+  --color-copper: var(--accent-blush);
+  --color-dusty-rose: var(--accent-lotus-pink);
+  --color-forest: var(--color-h3);
+  --color-charcoal: var(--color-body);
+  --color-white: var(--bg-alternate);
+  --color-overlay-dark: rgba(246, 232, 223, 0.35); /* Pale Peach Overlay */
+
+  /* Indian Spiritual Decorative Line-Art */
+  --decor-lotus: url('../images/lotus.png');
+  --decor-corner: url('../images/corner.png');
+  --decor-divider: url('../images/divider.png');
+  --decor-floral: url('../images/floral.png');
 
   /* Typography */
   --font-headings: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  
+
   /* Layout */
   --max-width: 1280px;
   --header-height: 90px;
   --border-radius: 24px;
-  
+
   /* Transitions */
   --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   --transition-fast: all 0.25s ease-in-out;
 }
 
 /* Reset */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -63,6 +98,7 @@ body {
 /* Handmade paper texture overlay */
 body::before {
   content: "";
+  display: none;
   position: fixed;
   top: 0;
   left: 0;
@@ -75,13 +111,22 @@ body::before {
   z-index: 9999;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-headings);
   font-weight: 500;
-  color: var(--color-maroon);
   line-height: 1.25;
   margin-bottom: 1rem;
 }
+
+h1 { color: var(--color-h1); }
+h2 { color: var(--color-h2); }
+h3 { color: var(--color-h3); }
+h4, h5, h6 { color: var(--color-h4); }
 
 p {
   margin-bottom: 1.5rem;
@@ -211,6 +256,7 @@ header.site-header.scrolled {
 body.admin-bar header.site-header {
   top: 32px;
 }
+
 @media screen and (max-width: 782px) {
   body.admin-bar header.site-header {
     top: 46px;
@@ -219,7 +265,8 @@ body.admin-bar header.site-header {
 
 /* Homepage-Specific Transparent Header Behavior */
 body.home header.site-header {
-  height: var(--header-height); /* 90px */
+  height: var(--header-height);
+  /* 90px */
   background-color: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -230,21 +277,26 @@ body.home header.site-header {
 body.home header.site-header .logo a {
   color: var(--color-cream);
 }
+
 body.home header.site-header nav.main-nav ul li a {
   color: var(--color-cream);
 }
+
 body.home header.site-header nav.main-nav ul li a::after {
   background-color: var(--color-gold-temple);
 }
+
 body.home header.site-header nav.main-nav ul li a:hover,
 body.home header.site-header nav.main-nav ul li.active a,
 body.home header.site-header nav.main-nav ul li.current-menu-item a,
 body.home header.site-header nav.main-nav ul li.current_page_item a {
   color: var(--color-gold-light);
 }
+
 body.home header.site-header .mobile-nav-toggle span {
   background-color: var(--color-cream);
 }
+
 body.home header.site-header .logo img,
 body.home header.site-header .logo .custom-logo {
   max-height: 60px;
@@ -259,24 +311,30 @@ body.home header.site-header.scrolled {
   border-bottom: 1px solid rgba(197, 168, 128, 0.15);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
 }
+
 body.home header.site-header.scrolled .logo a {
   color: var(--color-maroon);
 }
+
 body.home header.site-header.scrolled nav.main-nav ul li a {
   color: var(--color-charcoal);
 }
+
 body.home header.site-header.scrolled nav.main-nav ul li a::after {
   background-color: var(--color-maroon);
 }
+
 body.home header.site-header.scrolled nav.main-nav ul li a:hover,
 body.home header.site-header.scrolled nav.main-nav ul li.active a,
 body.home header.site-header.scrolled nav.main-nav ul li.current-menu-item a,
 body.home header.site-header.scrolled nav.main-nav ul li.current_page_item a {
   color: var(--color-maroon);
 }
+
 body.home header.site-header.scrolled .mobile-nav-toggle span {
   background-color: var(--color-maroon);
 }
+
 body.home header.site-header.scrolled .logo img,
 body.home header.site-header.scrolled .logo .custom-logo {
   max-height: 50px;
@@ -403,7 +461,7 @@ nav.main-nav ul li.active a {
 
 .section-title::after {
   content: "";
-  display: block;
+  display: none;
   width: 120px;
   height: 24px;
   background-image: var(--decor-divider);
@@ -412,6 +470,7 @@ nav.main-nav ul li.active a {
   background-repeat: no-repeat;
   margin-top: 1rem;
   opacity: 0.85;
+  mix-blend-mode: multiply;
 }
 
 .text-center {
@@ -456,7 +515,7 @@ nav.main-nav ul li.active a {
 
 .hero-content::before {
   content: "";
-  display: block;
+  display: none;
   width: 90px;
   height: 90px;
   background-image: var(--decor-lotus);
@@ -465,6 +524,7 @@ nav.main-nav ul li.active a {
   background-repeat: no-repeat;
   margin: 0 auto 1.5rem auto;
   opacity: 0.85;
+  mix-blend-mode: multiply;
 }
 
 .hero-content h1 {
@@ -511,6 +571,7 @@ nav.main-nav ul li.active a {
 
 .editorial-img-wrapper::before {
   content: "";
+  display: none;
   position: absolute;
   top: 15px;
   left: 15px;
@@ -523,6 +584,7 @@ nav.main-nav ul li.active a {
   z-index: 2;
   opacity: 0.75;
   pointer-events: none;
+  mix-blend-mode: multiply;
 }
 
 .editorial-img-wrapper img {
@@ -755,18 +817,20 @@ nav.main-nav ul li.active a {
 
 /* India Connection Section */
 .india-wrapper {
-  background-image: linear-gradient(to right, rgba(92, 29, 36, 0.95), rgba(44, 42, 41, 0.8)), url('../images/india_connection.png');
+  background-image: linear-gradient(to right, rgba(250, 247, 242, 0.92), rgba(243, 229, 212, 0.88)), url('../images/india_connection.png');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
-  color: var(--color-cream);
+  color: var(--color-charcoal);
   padding: 8rem 0;
+  border-top: 1px solid var(--color-champagne);
+  border-bottom: 1px solid var(--color-champagne);
 }
 
-.india-wrapper h2, 
+.india-wrapper h2,
 .india-wrapper p,
 .india-wrapper .section-subtitle {
-  color: var(--color-cream);
+  color: var(--color-charcoal);
 }
 
 .india-wrapper h2::after {
@@ -899,14 +963,15 @@ nav.main-nav ul li.active a {
 }
 
 .podcast-featured-box {
-  background-color: var(--color-cream);
+  background-color: var(--color-blush-pink);
   padding: 3rem;
   border-radius: var(--border-radius);
-  border: 1px solid rgba(197, 168, 128, 0.15);
+  border: 1px solid var(--color-antique-gold);
   display: flex;
   flex-direction: column;
   justify-content: center;
   text-align: center;
+  box-shadow: 0 15px 35px rgba(232, 215, 213, 0.4);
 }
 
 .podcast-featured-box h3 {
@@ -1022,6 +1087,25 @@ nav.main-nav ul li.active a {
   margin: 3rem auto 0 auto;
   position: relative;
   overflow: hidden;
+}
+
+.testimonials-slider-wrapper::before {
+  content: "";
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: 280px;
+  background-image: var(--decor-floral);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
 }
 
 .testimonials-track {
@@ -1214,14 +1298,15 @@ textarea.form-input {
 
 /* Footer styling */
 footer.site-footer {
-  background-color: var(--color-charcoal);
-  color: var(--color-cream);
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
   padding: 6rem 0 3rem 0;
   font-size: 0.9rem;
+  border-top: 1px solid var(--color-champagne);
 }
 
 footer.site-footer a {
-  color: var(--color-cream);
+  color: var(--color-charcoal);
   opacity: 0.8;
 }
 
@@ -1234,13 +1319,13 @@ footer.site-footer a:hover {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
   gap: 4rem;
-  border-bottom: 1px solid rgba(250, 246, 238, 0.1);
+  border-bottom: 1px solid var(--color-champagne);
   padding-bottom: 4rem;
   margin-bottom: 3rem;
 }
 
 .footer-col h3 {
-  color: var(--color-cream);
+  color: var(--color-charcoal);
   font-size: 1.4rem;
   margin-bottom: 1.5rem;
 }
@@ -1274,7 +1359,7 @@ footer.site-footer a:hover {
 .footer-logo {
   font-family: var(--font-headings);
   font-size: 1.8rem;
-  color: var(--color-cream) !important;
+  color: var(--color-charcoal) !important;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 1rem;
@@ -1304,6 +1389,24 @@ footer.site-footer a:hover {
   position: relative;
   overflow: hidden;
   text-align: center;
+}
+
+.page-header::before {
+  content: "";
+  display: none;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 150px;
+  height: 150px;
+  background-image: var(--decor-floral);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
 }
 
 .page-header-bg {
@@ -1386,7 +1489,8 @@ footer.site-footer a:hover {
 }
 
 .faq-item.active .faq-answer {
-  max-height: 300px; /* arbitrary height to slide down */
+  max-height: 300px;
+  /* arbitrary height to slide down */
 }
 
 /* Pricing Cards */
@@ -1523,8 +1627,13 @@ footer.site-footer a:hover {
 }
 
 @keyframes rotateAccent {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Media Queries for Responsiveness */
@@ -1532,9 +1641,11 @@ footer.site-footer a:hover {
   html {
     font-size: 15px;
   }
+
   .hero-content h1 {
     font-size: 3.8rem;
   }
+
   .editorial-grid,
   .india-grid,
   .podcast-grid,
@@ -1543,21 +1654,26 @@ footer.site-footer a:hover {
     grid-template-columns: 1fr;
     gap: 3.5rem;
   }
+
   .contact-info-column {
     padding-right: 0;
   }
+
   .timeline-container::before {
     left: 20px;
   }
+
   .timeline-item {
     width: 100%;
     padding-left: 3.5rem;
     padding-right: 0;
     text-align: left !important;
   }
+
   .timeline-item:nth-child(even) {
     left: 0;
   }
+
   .timeline-item:nth-child(odd) .timeline-badge,
   .timeline-item:nth-child(even) .timeline-badge {
     left: 15px;
@@ -1568,14 +1684,16 @@ footer.site-footer a:hover {
   header.site-header {
     height: 70px;
   }
+
   .logo a {
     font-size: 1.4rem;
   }
+
   .mobile-nav-toggle {
     display: block;
     z-index: 1100;
   }
-  
+
   nav.main-nav {
     position: fixed;
     top: 0;
@@ -1589,50 +1707,59 @@ footer.site-footer a:hover {
     transition: right 0.5s cubic-bezier(0.25, 1, 0.5, 1);
     z-index: 1050;
   }
-  
+
   nav.main-nav.active {
     right: 0;
   }
-  
+
   nav.main-nav ul {
     flex-direction: column;
     align-items: center;
     gap: 2.5rem;
   }
-  
+
   nav.main-nav ul li a {
     font-size: 1.2rem;
   }
-  
+
   .hero-content h1 {
     font-size: 2.8rem;
   }
+
   .section-title {
     font-size: 2.2rem;
   }
+
   .section {
     padding: 4.5rem 0;
   }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
+
   .form-group-row {
     grid-template-columns: 1fr;
     gap: 0;
   }
+
   .community-box {
     padding: 3rem 2rem;
   }
+
   .newsletter-form {
     flex-direction: column;
   }
+
   .contact-form-wrapper {
     padding: 2.5rem 1.5rem;
   }
+
   .timeline-container {
     margin-top: 2.5rem;
   }
+
   .pricing-card {
     padding: 3rem 1.5rem;
   }
@@ -1655,10 +1782,12 @@ footer.site-footer a:hover {
   pointer-events: none;
   transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
+
 .booking-drawer-overlay.active {
   opacity: 1;
   pointer-events: auto;
 }
+
 .booking-drawer {
   position: fixed;
   top: 0;
@@ -1675,9 +1804,11 @@ footer.site-footer a:hover {
   overflow-y: auto;
   border-left: 1px solid var(--color-beige);
 }
+
 .booking-drawer.active {
   right: 0;
 }
+
 .booking-drawer-close {
   position: absolute;
   top: 1.5rem;
@@ -1690,14 +1821,17 @@ footer.site-footer a:hover {
   line-height: 1;
   transition: var(--transition-fast);
 }
+
 .booking-drawer-close:hover {
   transform: scale(1.1);
   color: var(--color-charcoal);
 }
+
 .booking-drawer-content h3 {
   font-size: 2.5rem;
   margin-bottom: 0.75rem;
 }
+
 .booking-drawer-content p {
   font-size: 0.95rem;
   color: var(--color-charcoal);
@@ -1705,6 +1839,7 @@ footer.site-footer a:hover {
   margin-bottom: 2.5rem;
   font-weight: 300;
 }
+
 @media (max-width: 767px) {
   .booking-drawer {
     width: 100%;
@@ -1759,7 +1894,7 @@ footer.site-footer a:hover {
 }
 
 /* Constrain standard non-aligned children inside Gutenberg to readable width */
-.entry-content > *:not(.alignwide):not(.alignfull):not(.alignleft):not(.alignright) {
+.entry-content>*:not(.alignwide):not(.alignfull):not(.alignleft):not(.alignright) {
   max-width: 800px;
   margin-left: auto;
   margin-right: auto;
@@ -1872,35 +2007,52 @@ body .elementor-widget-button .elementor-button,
   text-transform: uppercase !important;
   transition: var(--transition-smooth) !important;
   box-shadow: none !important;
+  background-color: var(--color-antique-gold) !important;
+  color: var(--color-rich-cocoa) !important;
+  border: 1px solid var(--color-antique-gold) !important;
+}
+
+body .elementor-button:hover,
+body .elementor-button-wrapper a:hover,
+body .elementor-widget-button .elementor-button:hover,
+.elementor-kit-active .elementor-button:hover {
+  background-color: var(--color-lotus-pink) !important;
+  color: var(--color-rich-cocoa) !important;
+  border-color: var(--color-lotus-pink) !important;
+  transform: translateY(-3px) !important;
 }
 
 /* Fix Elementor button wrapper background stretching and inherit theme style */
 body .elementor-widget-button.btn-primary .elementor-button,
 body .elementor-widget-button.btn-primary a.elementor-button,
 .elementor-kit-active .btn-primary .elementor-button {
-  background-color: var(--color-maroon) !important;
-  color: var(--color-cream) !important;
-  border: 1px solid transparent !important;
+  background-color: var(--accent-gold) !important;
+  color: var(--color-btn-text) !important;
+  border: 1px solid var(--accent-gold) !important;
 }
+
 body .elementor-widget-button.btn-primary .elementor-button:hover,
 body .elementor-widget-button.btn-primary a.elementor-button:hover,
 .elementor-kit-active .btn-primary .elementor-button:hover {
-  background-color: var(--color-charcoal) !important;
-  color: var(--color-gold-light) !important;
+  background-color: var(--accent-lotus-pink) !important;
+  color: var(--color-btn-secondary-text) !important;
+  border-color: var(--accent-lotus-pink) !important;
 }
 
 body .elementor-widget-button.btn-secondary .elementor-button,
 body .elementor-widget-button.btn-secondary a.elementor-button,
 .elementor-kit-active .btn-secondary .elementor-button {
   background-color: transparent !important;
-  border: 1px solid var(--color-maroon) !important;
-  color: var(--color-maroon) !important;
+  border: 1px solid var(--accent-gold) !important;
+  color: var(--color-btn-secondary-text) !important;
 }
+
 body .elementor-widget-button.btn-secondary .elementor-button:hover,
 body .elementor-widget-button.btn-secondary a.elementor-button:hover,
 .elementor-kit-active .btn-secondary .elementor-button:hover {
-  background-color: var(--color-maroon) !important;
-  color: var(--color-cream) !important;
+  background-color: var(--accent-gold) !important;
+  color: var(--color-btn-text) !important;
+  border-color: var(--accent-gold) !important;
 }
 
 /* Elementor Hero Wrapper styling override to display the background image and gradient */
@@ -1911,3 +2063,304 @@ body .elementor-widget-button.btn-secondary a.elementor-button:hover,
   background-repeat: no-repeat !important;
 }
 
+/* ==========================================================================
+   ELEMENTOR DECORATIVE ELEMENTS
+   Adds the Indian spiritual line-art decorations to Elementor-rendered pages.
+   These target Elementor's own widget classes since the static PHP template
+   classes (.section-title, .hero-content, etc.) are not output by Elementor.
+   ========================================================================== */
+
+/* --- Mandala Divider: Below all Elementor H2 headings --- */
+.elementor-widget-heading .elementor-heading-title {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+
+.elementor-widget-heading .elementor-heading-title::after {
+  content: "";
+  display: none;
+  width: 120px;
+  height: 28px;
+  background-image: var(--decor-divider);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 1rem auto 0 auto;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+}
+
+/* --- Lotus: Above the first section / hero area --- */
+.elementor-section.hero-wrapper .elementor-container::before,
+.elementor-element.hero-wrapper .elementor-container::before {
+  content: "";
+  display: none;
+  width: 90px;
+  height: 90px;
+  background-image: var(--decor-lotus);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 0 auto 1.5rem auto;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+}
+
+/* --- Mehndi Corner: On Elementor image widgets --- */
+.elementor-widget-image .elementor-image {
+  position: relative;
+}
+
+.elementor-widget-image .elementor-image::before {
+  content: "";
+  display: none;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 50px;
+  height: 50px;
+  background-image: var(--decor-corner);
+  background-size: contain;
+  background-position: top left;
+  background-repeat: no-repeat;
+  z-index: 2;
+  opacity: 0.6;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* --- Floral Watermark: On Elementor testimonial/text sections --- */
+.elementor-widget-testimonial-carousel,
+.elementor-widget-testimonial {
+  position: relative;
+}
+
+.elementor-widget-testimonial-carousel::before,
+.elementor-widget-testimonial::before {
+  content: "";
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  height: 250px;
+  background-image: var(--decor-floral);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+
+/* --- Standalone utility classes for manual Elementor use --- */
+/* Add CSS class "decor-lotus" to any Elementor section/widget to get a lotus */
+.decor-lotus {
+  position: relative;
+}
+.decor-lotus::before {
+  content: "";
+  display: none;
+  width: 80px;
+  height: 80px;
+  background-image: var(--decor-lotus);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 0 auto 1rem auto;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+}
+
+/* Add CSS class "decor-divider" to any Elementor element to get a mandala divider */
+.decor-divider {
+  position: relative;
+}
+.decor-divider::after {
+  content: "";
+  display: none;
+  width: 140px;
+  height: 30px;
+  background-image: var(--decor-divider);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 1rem auto 0 auto;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+}
+
+/* Add CSS class "decor-corner" to any Elementor element to get mehndi corners */
+.decor-corner {
+  position: relative;
+}
+.decor-corner::before {
+  content: "";
+  display: none;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 50px;
+  height: 50px;
+  background-image: var(--decor-corner);
+  background-size: contain;
+  background-position: top left;
+  background-repeat: no-repeat;
+  z-index: 2;
+  opacity: 0.6;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.decor-corner::after {
+  content: "";
+  display: none;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 50px;
+  height: 50px;
+  background-image: var(--decor-corner);
+  background-size: contain;
+  background-position: bottom right;
+  background-repeat: no-repeat;
+  z-index: 2;
+  opacity: 0.6;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  transform: rotate(180deg);
+}
+
+/* Add CSS class "decor-floral" to any Elementor section for a floral watermark */
+.decor-floral {
+  position: relative;
+}
+.decor-floral::before {
+  content: "";
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background-image: var(--decor-floral);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+
+/* Force Elementor heading & text widget colors to follow theme palette */
+body .elementor-widget-heading h1.elementor-heading-title,
+.elementor-kit-active h1 { color: var(--color-h1) !important; }
+body .elementor-widget-heading h2.elementor-heading-title,
+.elementor-kit-active h2 { color: var(--color-h2) !important; }
+body .elementor-widget-heading h3.elementor-heading-title,
+.elementor-kit-active h3 { color: var(--color-h3) !important; }
+body .elementor-widget-heading h4.elementor-heading-title,
+body .elementor-widget-heading h5.elementor-heading-title,
+body .elementor-widget-heading h6.elementor-heading-title,
+.elementor-kit-active h4,
+.elementor-kit-active h5,
+.elementor-kit-active h6 { color: var(--color-h4) !important; }
+
+body .elementor-widget-heading .elementor-heading-title a {
+  color: var(--color-link) !important;
+}
+body .elementor-widget-heading .elementor-heading-title a:hover {
+  color: var(--color-link-hover) !important;
+}
+
+body .elementor-widget-text-editor,
+body .elementor-widget-text-editor p,
+.elementor-kit-active p {
+  color: var(--color-body) !important;
+}
+
+/* Force gold and cocoa accents on Elementor Icon Boxes and Buttons (eliminating blue/grey) */
+body .elementor-widget-icon-box .elementor-icon,
+body .elementor-widget-icon-box .elementor-icon i,
+body .elementor-widget-icon-box .elementor-icon svg {
+  color: var(--accent-gold) !important;
+  fill: var(--accent-gold) !important;
+}
+
+body .elementor-widget-icon-box .elementor-icon-box-title,
+body .elementor-widget-icon-box .elementor-icon-box-title a,
+body .elementor-widget-icon-box .elementor-icon-box-title h4 {
+  color: var(--color-h3) !important;
+}
+
+body .elementor-button,
+body a.elementor-button,
+body .elementor-widget-button a,
+body .elementor-button-wrapper a {
+  background-color: var(--accent-gold) !important;
+  color: var(--color-btn-text) !important;
+  border: 1px solid var(--accent-gold) !important;
+}
+
+body .elementor-button:hover,
+body a.elementor-button:hover,
+body .elementor-widget-button a:hover,
+body .elementor-button-wrapper a:hover {
+  background-color: var(--accent-lotus-pink) !important;
+  color: var(--color-btn-secondary-text) !important;
+  border-color: var(--accent-lotus-pink) !important;
+}
+
+/* Specific buttons on the podcast page (PLAY EPISODE and LISTEN TO ALL EPISODES) styled as outline buttons */
+body.page-template-page-podcast .elementor-button,
+body.page-template-page-podcast a.elementor-button,
+body.page-template-page-podcast .elementor-widget-button a,
+body.page-template-page-podcast .elementor-button-wrapper a,
+body.page-template-page-podcast .btn,
+body[class*="podcast"] .elementor-button,
+body[class*="podcast"] a.elementor-button,
+body[class*="podcast"] .elementor-widget-button a,
+body[class*="podcast"] .elementor-button-wrapper a,
+body[class*="podcast"] .btn,
+.podcast-grid .elementor-button,
+.podcast-grid a.elementor-button,
+.podcast-grid .elementor-widget-button a,
+.podcast-grid .elementor-button-wrapper a,
+.podcast-grid .btn {
+  background-color: transparent !important;
+  color: var(--accent-gold) !important;
+  border: 1px solid var(--accent-gold) !important;
+  padding: 0.85rem 2rem !important;
+  display: inline-flex !important;
+  border-radius: 12px !important;
+  text-transform: uppercase !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.05em !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.85rem !important;
+  transition: var(--transition-smooth) !important;
+}
+
+body.page-template-page-podcast .elementor-button:hover,
+body.page-template-page-podcast a.elementor-button:hover,
+body.page-template-page-podcast .elementor-widget-button a:hover,
+body.page-template-page-podcast .elementor-button-wrapper a:hover,
+body.page-template-page-podcast .btn:hover,
+body[class*="podcast"] .elementor-button:hover,
+body[class*="podcast"] a.elementor-button:hover,
+body[class*="podcast"] .elementor-widget-button a:hover,
+body[class*="podcast"] .elementor-button-wrapper a:hover,
+body[class*="podcast"] .btn:hover,
+.podcast-grid .elementor-button:hover,
+.podcast-grid a.elementor-button:hover,
+.podcast-grid .elementor-widget-button a:hover,
+.podcast-grid .elementor-button-wrapper a:hover,
+.podcast-grid .btn:hover {
+  background-color: var(--accent-gold) !important;
+  color: var(--color-btn-text) !important;
+  border-color: var(--accent-gold) !important;
+  transform: translateY(-3px) !important;
+}

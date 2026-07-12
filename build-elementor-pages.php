@@ -19,12 +19,12 @@ function create_section($settings = array(), $elements = array(), $is_inner = fa
     if (strpos($css_classes, 'section-cream') !== false) {
         $default_settings = array(
             'background_background' => 'classic',
-            'background_color' => '#FAF6EE'
+            'background_color' => '#F8F4EF' // Light Cream
         );
     } elseif (strpos($css_classes, 'section-beige') !== false) {
         $default_settings = array(
             'background_background' => 'classic',
-            'background_color' => '#F1E8D9'
+            'background_color' => '#FAF7F2' // Warm Ivory
         );
     } elseif (strpos($css_classes, 'hero-wrapper') !== false) {
         $default_settings = array(
@@ -36,13 +36,13 @@ function create_section($settings = array(), $elements = array(), $is_inner = fa
             'background_repeat' => 'no-repeat',
             'background_size' => 'cover',
             'background_overlay_background' => 'classic',
-            'background_overlay_color' => 'rgba(250, 246, 238, 0.55)'
+            'background_overlay_color' => 'rgba(250, 247, 242, 0.55)'
         );
     } elseif (strpos($css_classes, 'section') !== false) {
         // Standard section receives the default theme Ivory background
         $default_settings = array(
             'background_background' => 'classic',
-            'background_color' => '#FDFBF7'
+            'background_color' => '#FFFDFC' // Soft White
         );
     }
 
@@ -118,7 +118,7 @@ function create_widget($type, $settings = array()) {
         
         if (strpos($css_classes, 'section-subtitle') !== false) {
             $default_settings = array(
-                'title_color' => '#C5A880', // --color-gold-temple
+                'title_color' => '#C8A35C', // Antique Gold
                 'typography_typography' => 'custom',
                 'typography_font_family' => 'Inter',
                 'typography_font_size' => array('size' => 13, 'unit' => 'px'),
@@ -129,7 +129,7 @@ function create_widget($type, $settings = array()) {
             );
         } elseif (strpos($css_classes, 'quote-text') !== false) {
             $default_settings = array(
-                'title_color' => '#5C1D24', // maroon
+                'title_color' => '#4A403B', // Rich Cocoa
                 'typography_typography' => 'custom',
                 'typography_font_family' => 'Cormorant Garamond',
                 'typography_font_style' => 'italic',
@@ -139,7 +139,7 @@ function create_widget($type, $settings = array()) {
         } else {
             // Standard headings default to Cormorant Garamond
             $default_settings = array(
-                'title_color' => '#5C1D24', // maroon
+                'title_color' => '#4A403B', // Rich Cocoa
                 'typography_typography' => 'custom',
                 'typography_font_family' => 'Cormorant Garamond',
                 'typography_font_weight' => '500'
@@ -164,8 +164,8 @@ function create_widget($type, $settings = array()) {
     if ($type === 'button') {
         if (strpos($css_classes, 'btn-primary') !== false) {
             $default_settings = array(
-                'background_color' => '#5C1D24',
-                'text_color' => '#FAF6EE',
+                'background_color' => '#C8A35C', // Antique Gold
+                'text_color' => '#4A403B', // Rich Cocoa
                 'border_radius' => array('top' => '30', 'right' => '30', 'bottom' => '30', 'left' => '30', 'unit' => 'px', 'isLinked' => true),
                 'typography_typography' => 'custom',
                 'typography_font_family' => 'Inter',
@@ -173,21 +173,21 @@ function create_widget($type, $settings = array()) {
                 'typography_font_weight' => '500',
                 'typography_text_transform' => 'uppercase',
                 'typography_letter_spacing' => array('size' => 1, 'unit' => 'px'),
-                'hover_background_color' => '#2C2A29',
-                'hover_color' => '#E6D5B8'
+                'hover_background_color' => '#EFD9DE', // Light Lotus Pink
+                'hover_color' => '#4A403B'
             );
         } elseif (strpos($css_classes, 'btn-secondary') !== false || strpos($css_classes, 'btn') !== false) {
             $default_settings = array(
                 'background_color' => 'transparent',
-                'text_color' => '#5C1D24',
+                'text_color' => '#4A403B', // Rich Cocoa
                 'typography_typography' => 'custom',
                 'typography_font_family' => 'Inter',
                 'typography_font_size' => array('size' => 14, 'unit' => 'px'),
                 'typography_font_weight' => '500',
                 'typography_text_transform' => 'uppercase',
                 'typography_letter_spacing' => array('size' => 1, 'unit' => 'px'),
-                'hover_background_color' => '#5C1D24',
-                'hover_color' => '#FAF6EE'
+                'hover_background_color' => '#EFD9DE', // Light Lotus Pink
+                'hover_color' => '#4A403B'
             );
         }
     }
@@ -195,7 +195,7 @@ function create_widget($type, $settings = array()) {
     // 3. Text Editor styles
     if ($type === 'text-editor') {
         $default_settings = array(
-            'text_color' => '#2C2A29',
+            'text_color' => '#4A403B', // Rich Cocoa
             'typography_typography' => 'custom',
             'typography_font_family' => 'Inter',
             'typography_font_weight' => '300',
@@ -1134,84 +1134,32 @@ $pages_data[$podcast_id] = array(
     create_section(
         array('_css_classes' => 'section'),
         array(
-            create_column(60, array(
-                create_widget('heading', array(
-                    'title' => 'Latest Episodes',
-                    'header_size' => 'span',
-                    '_css_classes' => 'section-subtitle'
+            create_column(100, array(
+                create_widget('text-editor', array(
+                    'editor' => '<div style="max-width: 800px; margin: 0 auto 3.5rem auto;">
+                        <p style="font-weight: 300; line-height: 1.8; font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--color-charcoal);">The Spiritual Wealth podcast is an extension of Alexandra\'s work, offering conversations, guided meditations, and reflections drawn from more than thirty-five years of healing, teaching, and spiritual practice.</p>
+                        <p style="font-weight: 300; line-height: 1.8; font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--color-charcoal);">Whether you\'re new to Reiki or have been walking the spiritual path for many years, you\'ll find episodes exploring meditation, Sanskrit mantra, intuition, Vedic Healing, energy healing, and the timeless wisdom of India\'s spiritual traditions.</p>
+                        <p style="font-weight: 300; line-height: 1.8; font-size: 1.15rem; margin-bottom: 0; color: var(--color-charcoal);">Listen on your favorite podcast platform or explore featured episodes below.</p>
+                    </div>'
                 )),
                 create_widget('heading', array(
-                    'title' => 'Listen & Learn',
-                    'header_size' => 'h2'
-                )),
-                create_widget('icon-box', array(
-                    'title_text' => 'Episode 1: Demystifying Prana & Reiki Life-Force',
-                    'description_text' => 'Duration: 45 min | Released: June 2026. Join Alexandra as she discusses the energetic bridges between traditional Usui Reiki and Vedic Prana.',
-                    'selected_icon' => array(
-                        'value' => 'fas fa-microphone',
-                        'library' => 'fa-solid'
-                    ),
-                    'icon_position' => 'left'
-                )),
-                create_widget('button', array(
-                    'text' => 'Play Episode 1',
-                    'link' => array('url' => get_template_directory_uri() . '/audio/episode1.mp3'),
-                    'align' => 'left'
-                )),
-                create_widget('icon-box', array(
-                    'title_text' => 'Episode 2: The Advaita Vedanta Perspective on Healing',
-                    'description_text' => 'Duration: 52 min | Released: June 2026. Exploring the truth that the healer and the healed are manifestations of the one Life Force.',
-                    'selected_icon' => array(
-                        'value' => 'fas fa-microphone',
-                        'library' => 'fa-solid'
-                    ),
-                    'icon_position' => 'left'
-                )),
-                create_widget('button', array(
-                    'text' => 'Play Episode 2',
-                    'link' => array('url' => get_template_directory_uri() . '/audio/episode2.mp3'),
-                    'align' => 'left'
-                )),
-                create_widget('icon-box', array(
-                    'title_text' => 'Episode 3: Living as an Angelic Channel in the Modern World',
-                    'description_text' => 'Duration: 38 min | Released: June 2026. Practical wisdom for maintaining clarity, energetic boundaries, and connection to the angelic realm.',
-                    'selected_icon' => array(
-                        'value' => 'fas fa-microphone',
-                        'library' => 'fa-solid'
-                    ),
-                    'icon_position' => 'left'
-                )),
-                create_widget('button', array(
-                    'text' => 'Play Episode 3',
-                    'link' => array('url' => get_template_directory_uri() . '/audio/episode3.mp3'),
-                    'align' => 'left'
-                ))
-            )),
-            create_column(40, array(
-                create_widget('heading', array(
-                    'title' => 'Subscribe to Our Stream',
-                    'header_size' => 'h3'
+                    'title' => 'Featured Episodes',
+                    'header_size' => 'h2',
+                    'align' => 'center'
                 )),
                 create_widget('text-editor', array(
-                    'editor' => '<p>Listen on your favorite directories and streaming networks. We publish new episodes bi-weekly.</p>'
+                    'editor' => '<p style="text-align: center; font-style: italic; color: var(--color-charcoal); margin-top: 2rem; margin-bottom: 4rem;">New episodes are currently being prepared and will be available soon. Please check back shortly!</p>'
+                )),
+                create_widget('heading', array(
+                    'title' => 'Browse the complete podcast archive.',
+                    'header_size' => 'h4',
+                    'align' => 'center'
                 )),
                 create_widget('button', array(
-                    'text' => 'Apple Podcasts',
+                    'text' => 'Listen to All Episodes',
                     'link' => array('url' => '#'),
                     'align' => 'center',
-                    '_css_classes' => 'platform-btn'
-                )),
-                create_widget('button', array(
-                    'text' => 'Spotify',
-                    'link' => array('url' => '#'),
-                    'align' => 'center',
-                    '_css_classes' => 'platform-btn'
-                )),
-                create_widget('button', array(
-                    'text' => 'YouTube Channel',
-                    'link' => array('url' => '#'),
-                    'align' => 'center',
-                    '_css_classes' => 'platform-btn'
+                    '_css_classes' => 'btn btn-primary'
                 ))
             ))
         )
